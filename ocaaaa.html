@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Rosita Dewi!</title>
+    <!-- Mengimpor Font Poppins dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti untuk efek perayaan -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Konfigurasi Tailwind untuk Font Poppins & Warna Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        pinkSoft: '#FFF0F5',
+                        pinkPastel: '#FFD1DC',
+                        pinkMedium: '#F48FB1',
+                        pinkDeep: '#D81B60',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi lembut untuk kelopak bunga / partikel pink yang jatuh */
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(25px);
+                opacity: 0;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            top: -10%;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatDown linear infinite;
+        }
+
+        /* Animasi halus untuk munculnya elemen */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.9s ease-out forwards;
+        }
+
+        /* Animasi nyala api lilin */
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(1.1) rotate(2deg); opacity: 0.85; }
+        }
+
+        .candle-flame {
+            animation: flicker 1.5s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-white via-[#FFF5F8] to-[#FFE4EC] min-h-screen text-gray-700 font-sans antialiased relative overflow-x-hidden selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Container untuk animasi kelopak/confetti lembut di latar belakang -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 py-10 sm:py-16 flex flex-col items-center">
+        
+        <!-- Kartu Utama -->
+        <div class="w-full bg-white/90 backdrop-blur-md rounded-3xl shadow-[0_10px_40px_-10px_rgba(244,143,177,0.35)] border border-pink-100 p-6 sm:p-10 text-center animate-fade-up">
+            
+            <!-- Badge Atas -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-50 border border-pink-200/80 text-pink-600 text-xs sm:text-sm font-medium mb-5 shadow-sm">
+                <span>✨</span>
+                <span>Hari Spesialmu</span>
+                <span>✨</span>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 class="text-2xl sm:text-4xl font-bold text-gray-800 tracking-tight leading-snug mb-2">
+                Selamat Ulang Tahun,<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-rose-400">Rosita Dewi!</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-pink-400 font-medium mb-8">
+                Semoga kebahagiaan dan keberkahan selalu menyertai setiap langkahmu
+            </p>
+
+            <!-- Bingkai Foto Estetik (Kartu Polaroid / Grid Frame) -->
+            <div class="relative max-w-sm mx-auto mb-8 group">
+                <!-- Dekorasi sudut bingkai -->
+                <div class="absolute -inset-2 bg-gradient-to-tr from-pink-200 via-rose-100 to-pink-200 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                
+                <div class="relative bg-white p-3 sm:p-4 rounded-2xl shadow-md border border-pink-100">
+                    <!-- Bingkai Gambar -->
+                    <div class="overflow-hidden rounded-xl bg-pink-50 aspect-[3/5] relative">
+                        <img 
+                            src="IMG_7511.jpg" 
+                            alt="Momen Spesial Rosita Dewi" 
+                            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x900/FFF0F5/D81B60?text=Rosita+Dewi';"
+                        >
+                        <!-- Overlay kilau halus di bagian bawah foto -->
+                        <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-pink-900/20 to-transparent pointer-events-none"></div>
+                    </div>
+
+                    <!-- Keterangan kecil di bawah bingkai foto ala Polaroid -->
+                    <div class="pt-3 pb-1 flex items-center justify-between px-1">
+                        <span class="text-xs font-medium text-pink-500 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5 fill-pink-400" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            Sweet Memories
+                        </span>
+                        <span class="text-[11px] text-gray-400 font-normal">Rosita Dewi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pesan Ucapan Ulang Tahun -->
+            <div class="max-w-lg mx-auto space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed mb-8 px-2">
+                <p>
+                    Di hari yang istimewa ini, semoga senyum manis dan kehangatan hatimu selalu terjaga. Terima kasih telah menjadi pribadi yang penuh kasih, kuat, dan menginspirasi orang-orang di sekitarmu.
+                </p>
+                <p>
+                    Semoga di usia yang baru ini, Tuhan senantiasa melimpahkan kesehatan, kedamaian hati, rezeki yang berkah, serta mengabulkan segala doa dan harapan baik yang selama ini kamu simpan dalam hati.
+                </p>
+            </div>
+
+            <!-- Bagian Interaktif: Lilin Virtual & Tombol -->
+            <div class="flex flex-col items-center justify-center pt-2">
+                <!-- Ilustrasi Lilin Mini Interaktif -->
+                <div id="candle-widget" class="mb-4 flex flex-col items-center">
+                    <div class="relative flex flex-col items-center">
+                        <!-- Api Lilin -->
+                        <div id="flame" class="candle-flame w-3.5 h-5 bg-gradient-to-t from-amber-500 via-yellow-300 to-white rounded-full shadow-[0_0_12px_#FBBF24] mb-0.5 transition-all duration-500"></div>
+                        <!-- Asap saat ditiup (tersembunyi awalnya) -->
+                        <div id="smoke" class="hidden text-xs text-gray-400 animate-bounce mb-0.5">💨</div>
+                        <!-- Batang Lilin Pink -->
+                        <div class="w-2.5 h-8 bg-gradient-to-b from-pink-300 to-pink-400 rounded-t-sm border-b-2 border-pink-500"></div>
+                    </div>
+                    <span id="candle-status" class="text-[11px] text-pink-400 mt-1.5 font-medium">Lilin menyala, buatlah permohonan...</span>
+                </div>
+
+                <!-- Tombol Interaktif -->
+                <button 
+                    id="wish-btn"
+                    onclick="celebrateWish()"
+                    class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-medium text-sm sm:text-base shadow-[0_8px_20px_-4px_rgba(244,114,182,0.6)] hover:shadow-[0_12px_25px_-4px_rgba(244,114,182,0.8)] active:scale-95 transition-all duration-300 cursor-pointer"
+                >
+                    <span id="btn-icon" class="text-lg transition-transform duration-300 group-hover:scale-125">🎂</span>
+                    <span id="btn-text">Tiup Lilin & Kirim Doa</span>
+                </button>
+            </div>
+
+            <!-- Kartu Doa & Harapan Manis (Muncul setelah tombol ditekan) -->
+            <div id="wish-card" class="hidden mt-8 overflow-hidden transition-all duration-500">
+                <div class="bg-gradient-to-br from-pink-50 to-white border border-pink-200 rounded-2xl p-6 shadow-inner text-center relative">
+                    <div class="text-2xl mb-2">🌸🤍🌸</div>
+                    <h3 class="text-base sm:text-lg font-semibold text-pink-600 mb-2">
+                        Aamiin Ya Rabbal 'Alamin
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        "Semoga setiap langkah Rosita Dewi selalu berada dalam lindungan-Nya, dikelilingi oleh cinta tulus, dan dipenuhi momen-momen indah yang tak terlupakan. Selamat bertambah usia, tetaplah bersinar dengan caramu yang lembut!"
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-pink-100 flex justify-center gap-2">
+                        <button 
+                            onclick="triggerConfettiBurst()" 
+                            class="text-xs text-pink-500 hover:text-pink-700 font-medium underline underline-offset-4 cursor-pointer"
+                        >
+                            Taburkan Confetti Lagi ✨
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Minimalis -->
+        <footer class="mt-8 text-center text-xs text-pink-400/80 font-normal">
+            Dibuat dengan penuh kehangatan untuk <span class="font-medium text-pink-500">Rosita Dewi</span>
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * Membuat partikel kelopak bunga / confetti lembut yang jatuh di latar belakang
+         */
+        function createFloatingPetals() {
+            const container = document.getElementById('petals-container');
+            const colors = ['#FFD1DC', '#FFB7C5', '#F8BBD0', '#FCE4EC', '#F48FB1'];
+            const petalCount = 22;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Ukuran acak yang lembut
+                const size = Math.random() * 10 + 8;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.2}px`;
+                
+                // Warna pastel acak
+                petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Bentuk kelopak estetik
+                petal.style.borderRadius = '150% 0 150% 0';
+                
+                // Posisi horizontal dan durasi animasi acak
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.animationDuration = `${Math.random() * 8 + 8}s`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+                
+                container.appendChild(petal);
+            }
+        }
+
+        /**
+         * Memicu efek confetti bernuansa pink dan putih
+         */
+        function triggerConfettiBurst() {
+            if (typeof confetti === 'function') {
+                const pinkPalette = ['#FF80AB', '#FFB2DD', '#FCE4EC', '#F48FB1', '#FFFFFF', '#FFD1DC'];
+                
+                // Tembakan tengah
+                confetti({
+                    particleCount: 75,
+                    spread: 70,
+                    origin: { y: 0.65 },
+                    colors: pinkPalette
+                });
+
+                // Tembakan samping kiri dan kanan setelah jeda singkat
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 40,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0, y: 0.7 },
+                        colors: pinkPalette
+                    });
+                    confetti({
+                        particleCount: 40,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1, y: 0.7 },
+                        colors: pinkPalette
+                    });
+                }, 250);
+            }
+        }
+
+        /**
+         * Fungsi interaktif saat tombol 'Tiup Lilin & Kirim Doa' diklik
+         */
+        let isWished = false;
+        function celebrateWish() {
+            const flame = document.getElementById('flame');
+            const smoke = document.getElementById('smoke');
+            const candleStatus = document.getElementById('candle-status');
+            const wishCard = document.getElementById('wish-card');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+
+            // Padamkan api lilin
+            flame.classList.add('opacity-0', 'scale-0');
+            setTimeout(() => {
+                flame.classList.add('hidden');
+                smoke.classList.remove('hidden');
+                setTimeout(() => {
+                    smoke.classList.add('hidden');
+                }, 2000);
+            }, 300);
+
+            // Perbarui teks status lilin
+            candleStatus.textContent = "Yeay! Semoga semua harapanmu terkabul ✨";
+            candleStatus.classList.replace('text-pink-400', 'text-pink-600');
+
+            // Jalankan efek confetti
+            triggerConfettiBurst();
+
+            // Tampilkan kartu doa dengan animasi halus
+            wishCard.classList.remove('hidden');
+            wishCard.classList.add('animate-fade-up');
+
+            // Ubah teks tombol jika belum pernah diklik
+            if (!isWished) {
+                btnIcon.textContent = "💖";
+                btnText.textContent = "Doa Terkirim!";
+                isWished = true;
+            }
+        }
+
+        // Inisialisasi animasi latar belakang saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingPetals();
+        });
+    </script>
+</body>
+</html>
